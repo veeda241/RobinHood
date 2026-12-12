@@ -7,6 +7,9 @@ helpers echo raw values or exception strings back to the client.
 """
 
 
+import math
+
+
 def require_fields(data: dict | None, *fields: str) -> str | None:
     """Return an error string naming the first missing field, else None."""
     if not isinstance(data, dict):
@@ -20,7 +23,9 @@ def require_fields(data: dict | None, *fields: str) -> str | None:
 def as_nonneg_number(value, name: str) -> tuple[float | None, str | None]:
     try:
         num = float(value)
-    except (TypeError, ValueError):
+        if not math.isfinite(num):
+            return None, f"Field '{name}' must be finite."
+    except (TypeError, ValueError, OverflowError):
         return None, f"Field '{name}' must be a number."
     if num < 0:
         return None, f"Field '{name}' cannot be negative."
@@ -41,6 +46,6 @@ def as_length_limited(value, name: str, max_len: int) -> tuple[str | None, str |
 def clamp_int(value, lo: int, hi: int) -> int:
     try:
         n = int(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return lo
     return max(lo, min(n, hi))
