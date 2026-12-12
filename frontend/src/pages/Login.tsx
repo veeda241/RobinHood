@@ -69,11 +69,11 @@ const Login: React.FC = () => {
               />
             </div>
             {error && (
-              <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded p-2">
+              <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-200 rounded p-2">
                 {error}
               </p>
             )}
-            <Button type="submit" className="w-full bg-green-700 hover:bg-green-800" disabled={loginMutation.isPending}>
+            <Button aria-busy={loginMutation.isPending} type="submit" className="w-full bg-green-700 hover:bg-green-800" disabled={loginMutation.isPending}>
               {loginMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
               Sign in
             </Button>
